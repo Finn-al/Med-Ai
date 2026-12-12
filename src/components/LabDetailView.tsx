@@ -27,21 +27,24 @@ export const LabDetailView: React.FC<LabDetailViewProps> = ({
   onNotify,
 }) => {
   const report = reports.find((r) => r.id === selectedReportId) ?? reports[0];
-  const hasAbnormalOrWatch = report ? report.biomarkers.some((b) => b.status !== "normal") : false;
+  const biomarkers = report?.biomarkers ?? [];
+  const recommendations = report?.recommendations ?? [];
+  const hasAbnormalOrWatch = biomarkers.some((b) => b.status !== "normal");
   const [filter, setFilter] = useState<"all" | "abnormal" | "watch" | "normal">(
     hasAbnormalOrWatch ? "abnormal" : "all"
   );
   const [savedRecord, setSavedRecord] = useState(false);
 
-  const abnormalCount = report.biomarkers.filter((b) => b.status === "abnormal").length;
-  const watchCount = report.biomarkers.filter((b) => b.status === "watch").length;
-  const normalCount = report.biomarkers.filter((b) => b.status === "normal").length;
+  const abnormalCount = biomarkers.filter((b) => b.status === "abnormal").length;
+  const watchCount = biomarkers.filter((b) => b.status === "watch").length;
+  const normalCount = biomarkers.filter((b) => b.status === "normal").length;
 
-  const filteredBiomarkers = report.biomarkers.filter((b) =>
+  const filteredBiomarkers = biomarkers.filter((b) =>
     filter === "all" ? true : b.status === filter
   );
 
   const handleDownload = () => {
+    if (!report) return;
     const content = [
       `MEDAI LAPORAN HASIL LAB`,
       `ID Uji: ${report.testCode}`,
@@ -53,19 +56,48 @@ export const LabDetailView: React.FC<LabDetailViewProps> = ({
       report.summaryText,
       ``,
       `RINCIAN BIOMARKER:`,
-      ...report.biomarkers.map(
+      ...biomarkers.map(
         (b) => `- ${b.name}: ${b.value} ${b.unit} (Rujukan: ${b.referenceRange}) -> ${b.statusLabel}`
       ),
       ``,
       `REKOMENDASI TINDAK LANJUT:`,
-      ...report.recommendations.map((r, i) => `${i + 1}. ${r.title}: ${r.description}`),
+      ...recommendations.map((r, i) => `${i + 1}. ${r.title}: ${r.description}`),
     ].join("\n");
 
     downloadTextFile(`${report.testCode.replace("#", "")}_MedAI_Lab.txt`, content);
     onNotify("Berkas hasil analisis lab tervalidasi berhasil diunduh");
   };
 
-  if (!report) return null;
+  if (!report) {
+    return (
+      <div className="max-w-3xl mx-auto w-full pb-8">
+        <button
+          type="button"
+          aria-label="Kembali"
+          onClick={onBack}
+          className="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant/25 flex items-center justify-center text-on-surface"
+        >
+          <span className="material-symbols-outlined text-[20px]">arrow_back</span>
+        </button>
+        <section className="mt-5 rounded-xl border border-outline-variant/30 bg-surface-container-lowest p-6 text-center">
+          <span className="material-symbols-outlined text-4xl text-primary">description</span>
+          <h1 className="mt-3 font-display text-xl font-bold text-on-surface">
+            Belum ada hasil lab
+          </h1>
+          <p className="mt-2 text-sm text-on-surface-variant">
+            Unggah hasil lab atau resep untuk mulai melihat analisis biomarker.
+          </p>
+          <button
+            type="button"
+            onClick={onOpenUploadModal}
+            className="mt-5 min-h-11 px-4 rounded-lg bg-primary text-on-primary text-sm font-semibold"
+          >
+            Unggah hasil lab
+          </button>
+        </section>
+      </div>
+    );
+  }
 
   const handleShare = async () => {
     if (navigator.share) {
