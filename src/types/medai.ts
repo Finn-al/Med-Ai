@@ -70,7 +70,7 @@ export interface TriagePreview {
 
 export interface ScreeningResult {
   differentialDiagnosis: string;
-  probabilityPercent: number;
+  probabilityPercent?: number;
   riskLevel: string;
   summaryNote: string;
   recommendations: { icon: string; text: string }[];

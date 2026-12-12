@@ -30,7 +30,7 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
   onNotify,
 }) => {
   const [category, setCategory] = useState("Umum");
-  const [age, setAge] = useState("29 Tahun");
+  const [age, setAge] = useState("");
   const [duration, setDuration] = useState("2-3 Hari yang lalu");
   const [temperature, setTemperature] = useState("37,8");
   const [bloodPressure, setBloodPressure] = useState("120/80");
@@ -138,7 +138,7 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
     <div className="flex flex-col gap-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold text-primary">Amanda Putri</p>
+          <p className="text-xs font-semibold text-primary">Ringkasan Pengguna</p>
           <h1 className="mt-1 font-display text-2xl sm:text-[2rem] font-bold tracking-tight text-on-surface">
             Skrining gejala
           </h1>
@@ -198,6 +198,7 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                   type="text"
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
+                  placeholder="Masukkan usia"
                   className="bg-surface-container-low rounded-lg px-3.5 py-2.5 text-sm text-on-surface border border-outline-variant/25 focus:outline-none focus:border-primary"
                 />
               </label>
@@ -378,7 +379,9 @@ export const ScreeningView: React.FC<ScreeningViewProps> = ({
                     Hasil Skrining Awal
                   </h2>
                   <span className="text-xs text-on-surface-variant tabular-nums">
-                    Probabilitas Klinis: {result.probabilityPercent}%
+                    {typeof result.probabilityPercent === "number"
+                      ? `Probabilitas Klinis: ${result.probabilityPercent}%`
+                      : "Probabilitas belum diukur"}
                   </span>
                 </div>
               </div>

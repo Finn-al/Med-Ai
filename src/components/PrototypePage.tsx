@@ -114,7 +114,7 @@ export const PrototypePage: React.FC<PrototypePageProps> = ({ onOpenProject }) =
                   className="h-12 w-12 rounded-full object-cover"
                 />
                 <div>
-                  <div className="text-sm font-bold text-on-surface">Amanda Putri</div>
+                  <div className="text-sm font-bold text-on-surface">Profil Pengguna</div>
                   <div className="text-xs text-on-surface-variant">Ringkasan konsultasi</div>
                 </div>
               </div>

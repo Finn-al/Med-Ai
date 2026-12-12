@@ -87,7 +87,7 @@ export const ConsultationView: React.FC<ConsultationViewProps> = ({
     const userMsg: ChatMessage = {
       id: `msg-${Date.now()}`,
       sender: "user",
-      senderName: "Amanda",
+      senderName: "Pengguna",
       time: nowStr,
       text,
     };
@@ -269,7 +269,7 @@ export const ConsultationView: React.FC<ConsultationViewProps> = ({
                 person_pin
               </span>
               <p className="text-xs text-on-surface truncate">
-                <strong className="font-semibold">Amanda (29 th)</strong> · Nyeri Kepala &amp; Mual
+                <strong className="font-semibold">Profil Pengguna</strong> · Konteks konsultasi
                 Ringan
               </p>
             </div>

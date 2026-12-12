@@ -94,7 +94,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
       {/* Page Title & Notification Bell */}
       <div className="flex items-start justify-between gap-4 relative">
         <div>
-          <p className="text-xs font-semibold text-primary">Amanda Putri</p>
+          <p className="text-xs font-semibold text-primary">Profil Pengguna</p>
           <h1 className="font-display text-2xl sm:text-[2rem] font-bold text-on-surface tracking-tight mt-0.5">
             Jadwal &amp; Kalender Kesehatan
           </h1>

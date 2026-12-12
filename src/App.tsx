@@ -485,7 +485,7 @@ export default function App() {
     const userMsg: ChatMessage = {
       id: `msg-${Date.now()}`,
       sender: "user",
-      senderName: "Amanda",
+      senderName: "Pengguna",
       time: nowStr,
       text: trimmed,
     };
@@ -581,7 +581,7 @@ export default function App() {
       title: `Hasil Skrining: ${result.differentialDiagnosis.slice(0, 56)}${
         result.differentialDiagnosis.length > 56 ? "..." : ""
       }`,
-      subtitle: `${result.riskLevel} · Probabilitas ${result.probabilityPercent}%`,
+      subtitle: `${result.riskLevel}${typeof result.probabilityPercent === "number" ? ` · Probabilitas ${result.probabilityPercent}%` : ""}`,
       statusBadge: "Tersimpan di EHR",
       actionLabel: "Mulai Evaluasi",
       actionType: "screening",

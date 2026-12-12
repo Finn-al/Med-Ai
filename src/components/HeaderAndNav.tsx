@@ -170,7 +170,7 @@ export const HeaderAndNav: React.FC<HeaderAndNavProps> = ({
               >
                 <img
                   src={ASSETS.amandaAvatar}
-                  alt="Amanda Profile"
+                  alt="Profil pengguna"
                   referrerPolicy="no-referrer"
                   className="w-8 h-8 rounded-full object-cover ring-2 ring-primary/25 bg-surface-container"
                 />

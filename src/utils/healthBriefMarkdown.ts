@@ -97,7 +97,7 @@ export function buildHealthBriefMarkdown(params: {
   return [
     `# Personal Health Brief MedAI`,
     ``,
-    `**Pasien:** Amanda Putri (29 Tahun · Gol. O+)`,
+    `**Pasien:** Profil pengguna belum dilengkapi`,
     `**Diperbarui:** ${brief.lastUpdated}`,
     `**Mode:** ${brief.consultationMode ? "Mode Konsultasi Aktif" : "Persiapan Konsultasi"}`,
     ``,

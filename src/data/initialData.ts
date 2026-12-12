@@ -82,7 +82,7 @@ export const INITIAL_LAB_REPORTS: LabReport[] = [
     panelName: "Panel Hematologi & Inflamasi",
     clinicName: "Klinik Diagnostika Medika",
     testDate: "10 Des 2026, 10:45 WIB",
-    accuracy: "99.1% Akurat",
+    accuracy: "Akurasi belum diukur",
     overallStatus: "abnormal",
     statusHeadline: "Perlu Perhatian Medis",
     summaryTitle: "Ringkasan Klinis",
@@ -182,7 +182,7 @@ export const INITIAL_LAB_REPORTS: LabReport[] = [
     panelName: "Hematologi Rutin & Resep Klinik",
     clinicName: "Lab Klinik Sehat Utama",
     testDate: "5 Des 2026 • 08:30 WIB",
-    accuracy: "99.2% Akurat",
+    accuracy: "Akurasi belum diukur",
     overallStatus: "normal",
     statusHeadline: "Kondisi: Baik & Stabil",
     summaryTitle: "Ringkasan Klinis MedAI",
@@ -284,7 +284,7 @@ export const INITIAL_LAB_REPORTS: LabReport[] = [
 export const INITIAL_SCREENING_RESULT: ScreeningResult = {
   differentialDiagnosis:
     "Kemungkinan infeksi saluran napas atas ringan atau flu.",
-  probabilityPercent: 89,
+  probabilityPercent: undefined,
   riskLevel: "Risiko rendah hingga sedang",
   summaryNote:
     "Skrining awal berdasarkan suhu subfebris 37,8°C dan gejala selama 2–3 hari.",
@@ -373,12 +373,12 @@ export const INITIAL_LIVE_CHAT_MESSAGES: ChatMessage[] = [
     sender: "ai",
     senderName: "Asisten Klinis MedAI",
     time: "10:12 WIB",
-    text: "Halo Amanda, saya asisten klinis MedAI. Saya meninjau riwayat skrining Anda mengenai nyeri kepala selama dua hari. Apakah nyeri berdenyut di satu sisi dan makin berat saat melihat cahaya?",
+    text: "Halo, saya asisten klinis MedAI. Saya meninjau riwayat skrining Anda mengenai nyeri kepala selama dua hari. Apakah nyeri berdenyut di satu sisi dan makin berat saat melihat cahaya?",
   },
   {
     id: "live-2",
     sender: "user",
-    senderName: "Amanda",
+    senderName: "Pengguna",
     time: "10:14 WIB",
     text: "Iya, berdenyut dominan di pelipis kanan dan lebih berat saat melihat layar atau ruangan terang. Tadi pagi saya sedikit mual.",
   },
@@ -414,7 +414,7 @@ export const INITIAL_LIVE_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: "live-4",
     sender: "user",
-    senderName: "Amanda",
+    senderName: "Pengguna",
     time: "10:15 WIB",
     text: "Ini foto resep dari klinik kemarin dan hasil lab darah rutin terakhir saya. Tolong dicek apakah obatnya aman dikonsumsi bersamaan.",
     attachment: {
@@ -457,7 +457,7 @@ export const INITIAL_LAB_CHAT_MESSAGES: ChatMessage[] = [
     sender: "ai",
     senderName: "Asisten Klinis MedAI",
     time: "10:42 WIB",
-    text: "Halo Amanda, saya telah meninjau hasil hematologi rutin terbaru dari Klinik Diagnostika Medika.",
+    text: "Halo, saya telah meninjau hasil hematologi rutin terbaru dari Klinik Diagnostika Medika.",
     labHighlightCard: {
       title: "Fokus Hasil: Leukosit Tinggi",
       body: "Nilai Leukosit (Sel Darah Putih) Anda tercatat di angka 14.800 /µL (ambang normal: 4.500 – 11.000 /µL). Peningkatan ini menunjukkan respons alami sistem imun tubuh yang sedang aktif menghadapi kemungkinan inflamasi atau reaksi infeksi ringan.",
@@ -468,7 +468,7 @@ export const INITIAL_LAB_CHAT_MESSAGES: ChatMessage[] = [
   {
     id: "wbc-2",
     sender: "user",
-    senderName: "Amanda",
+    senderName: "Pengguna",
     time: "10:44 WIB",
     text: "Beberapa hari terakhir tenggorokan agak nyeri dan tubuh terasa hangat pada malam hari. Apakah angka 14.800 ini berbahaya?",
   },
@@ -477,7 +477,7 @@ export const INITIAL_LAB_CHAT_MESSAGES: ChatMessage[] = [
     sender: "ai",
     senderName: "Asisten Klinis MedAI",
     time: "10:45 WIB",
-    text: "Terima kasih atas rinciannya, Amanda. Nyeri tenggorokan dan suhu tubuh yang hangat dapat berkaitan dengan kenaikan leukosit dan perlu ditinjau bersama gejala lainnya.",
+    text: "Terima kasih atas rinciannya. Nyeri tenggorokan dan suhu tubuh yang hangat dapat berkaitan dengan kenaikan leukosit dan perlu ditinjau bersama gejala lainnya.",
     actionGuidelines: {
       urgencyTitle: "Tingkat Urgensi: Terpantau (Bukan Gawat Darurat)",
       urgencyDesc:

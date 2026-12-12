@@ -397,7 +397,7 @@ async function startServer() {
   // 1. Quick Triage Preview for Dashboard Prompt Chips
   app.post("/api/ai/triage-preview", rateLimit(20, 60 * 1000), async (req, res) => {
     try {
-      const { symptom, specialty } = req.body as { symptom?: string; specialty?: string };
+      const { symptom, specialty, age } = req.body as { symptom?: string; specialty?: string; age?: string };
       if (!symptom) {
         return res.status(400).json({ error: "Symptom query is required." });
       }
@@ -408,7 +408,7 @@ async function startServer() {
           contents: `Evaluate this patient symptom query for clinical triage preview in Bahasa Indonesia / concise clinical terms:
 Symptom: "${symptom}"
 Active Specialty Focus: "${specialty || "General"}"
-Patient: Amanda, 29yo female.`,
+${typeof age === "string" && age.trim() ? `Usia pengguna: ${age.trim()}.` : "Usia pengguna belum diberikan."}`,
           config: {
             systemInstruction:
               "You are MedAI Clinical Copilot. Provide concise, medically sound initial triage previews with clear rationale and 3 immediate protocol steps. Output JSON only.",
@@ -471,13 +471,13 @@ Patient: Amanda, 29yo female.`,
           contents: prompt,
           config: {
             systemInstruction:
-              "Anda adalah MedAI Clinical Triage AI. Berikan analisis skrining awal berbasis bukti medis secara empatik, terstruktur, dan aman dalam Bahasa Indonesia. Sertakan estimasi probabilitas realistis (60-95) dan 3 langkah penanganan awal yang spesifik.",
+              "Anda adalah MedAI Clinical Triage AI. Berikan analisis skrining awal berbasis bukti medis secara empatik, terstruktur, dan aman dalam Bahasa Indonesia. Jangan menyatakan probabilitas persentase karena data yang tersedia belum mengukur probabilitas tersebut. Berikan 3 langkah penanganan awal yang spesifik.",
             responseMimeType: "application/json",
             responseSchema: {
               type: Type.OBJECT,
               properties: {
                 differentialDiagnosis: { type: Type.STRING },
-                probabilityPercent: { type: Type.INTEGER },
+                probabilityPercent: { type: Type.INTEGER, description: "Optional. Omit or use null if no calibrated probability is available." },
                 riskLevel: {
                   type: Type.STRING,
                   description: "e.g., Low Risk, Low - Moderate Risk, Moderate Risk, High Priority",
@@ -500,7 +500,6 @@ Patient: Amanda, 29yo female.`,
               },
               required: [
                 "differentialDiagnosis",
-                "probabilityPercent",
                 "riskLevel",
                 "recommendations",
                 "summaryNote",
@@ -528,9 +527,18 @@ Patient: Amanda, 29yo female.`,
       const latestMessage = Array.isArray(messages)
         ? String(messages[messages.length - 1]?.text || "")
         : "";
-      const emergencyPattern =
-        /(nyeri dada|sesak napas|sulit bernapas|pingsan|kejang|pendarahan berat|batuk darah|darah.*tinja|stroke|lemas separuh tubuh|sangat lemah|suicid|bunuh diri|kesadaran menurun|parah|emergensi|darurat)/i;
-      if (emergencyPattern.test(`${latestMessage} ${Array.isArray(checkedSymptoms) ? checkedSymptoms.join(" ") : ""}`)) {
+      const emergencyText = `${latestMessage} ${Array.isArray(checkedSymptoms) ? checkedSymptoms.join(" ") : ""}`.toLowerCase();
+      const emergencyPatterns = [
+        /(nyeri dada.{0,40}(sesak napas|keringat dingin|pingsan|menyebar ke rahang|menyebar ke lengan))/,
+        /(sesak napas.{0,30}(berat|mendadak|tak bisa berbicara|diikuti b.\s*biru|perubahan kesadaran))/,
+        /(kesadaran menurun|pingsan|kejang berulang|pendarahan berat|batuk darah|darah pada tinja|stroke|lemas separuh tubuh|bunuh diri|akan bunuh diri)/,
+        /(darurat|igd sekarang)/,
+      ];
+      const negatedEmergency =
+        /(tidak (terlalu )?(parah|darurat|gawat|berbahaya)|bukan (darurat|gawat|berbahaya)|tidak perlu igd)/.test(emergencyText);
+      const emergencyMatch =
+        !negatedEmergency && emergencyPatterns.some((pattern) => pattern.test(emergencyText));
+      if (emergencyMatch) {
         const authUser = (req as Request & { authUser?: { user_id: string } }).authUser;
         if (authUser) {
           audit(authUser.user_id, "clinical.emergency_guard_triggered", {}, req);
@@ -582,7 +590,7 @@ Patient: Amanda, 29yo female.`,
           config: {
             systemInstruction: `Anda adalah Dr. MedAI, asisten dokter klinis AI di platform MedAI.
 Mode Konsultasi: ${contextMode === "lab-followup" ? "Follow-up Hasil Lab Biomarker" : "Konsultasi Klinis Live AI"}.
-Profil Pasien: Amanda (29 tahun).
+Profil Pasien: gunakan hanya data yang diberikan pengguna. Jangan mengasumsikan nama, usia, jenis kelamin, atau riwayat yang tidak tersedia.
 ${labSummary}
 ${symptomContext}
 Berikan jawaban dalam Bahasa Indonesia yang jelas, terstruktur, menenangkan namun tetap memperhatikan tanda bahaya medis (red flags) serta mengingatkan konsultasi dokter resmi bila diperlukan.`,

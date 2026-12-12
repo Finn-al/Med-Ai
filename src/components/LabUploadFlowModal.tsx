@@ -115,7 +115,7 @@ export const LabUploadFlowModal: React.FC<LabUploadFlowModalProps> = ({
                 : "Panel Biomarker",
             clinicName: data.clinicName || "Klinik / Laboratorium Terverifikasi",
             testDate: data.testDate || "Hari ini",
-            accuracy: data.accuracy || "98.9% Akurat",
+            accuracy: data.accuracy || "Akurasi belum diukur",
             overallStatus:
               data.overallStatus === "abnormal"
                 ? "abnormal"
