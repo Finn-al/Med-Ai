@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+data/medai.sqlite
+data/medai.sqlite-shm
+data/medai.sqlite-wal
+data/medai.key
+.antigravity/
+.playwright-mcp/
+/*.png
