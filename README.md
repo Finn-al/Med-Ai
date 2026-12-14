@@ -31,7 +31,9 @@ yang terdapat di kode tetap digunakan hanya sebagai fallback pembacaan berkas de
 ## Deploy ke Vercel
 
 Vercel menjalankan UI Vite sebagai halaman statis dan endpoint Express melalui
-Vercel Function di `api/[...route].ts`. Tambahkan `GEMINI_API_KEY` pada
+Vercel Functions di `api/`. Endpoint konsultasi memakai rute langsung
+`api/ai/chat.ts`; endpoint lainnya diteruskan melalui `api/[...route].ts`.
+Tambahkan `GEMINI_API_KEY` pada
 **Project Settings → Environment Variables** di Vercel, lalu redeploy. Jangan
 menaruh API key di source code atau variabel `VITE_*`.
 
