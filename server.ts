@@ -2,6 +2,7 @@ import express from "express";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import os from "os";
 import dotenv from "dotenv";
 import { GoogleGenAI, Type } from "@google/genai";
 import Database from "better-sqlite3";
@@ -32,7 +33,9 @@ function resolvePort(): number {
 const PORT = resolvePort();
 const MODEL_ID = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
-const DATA_DIR = path.resolve(__dirname, "data");
+const DATA_DIR = process.env.VERCEL === "1"
+  ? path.join(os.tmpdir(), "medai")
+  : path.resolve(__dirname, "data");
 const DB_PATH = path.resolve(DATA_DIR, "medai.sqlite");
 if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
 
@@ -267,7 +270,7 @@ function getHttpErrorDetails(error: unknown, fallbackMessage: string) {
   return { status: 500, message };
 }
 
-async function startServer() {
+export async function createApp() {
   const app = express();
   app.use(express.json({ limit: "20mb" }));
 
@@ -741,7 +744,7 @@ Jika ada resep obat, ekstrak juga nama obat, dosis, dan kategorinya, serta perin
   });
 
   // Vite dev middleware or static production build
-  if (process.env.NODE_ENV !== "production") {
+  if (process.env.NODE_ENV !== "production" && process.env.VERCEL !== "1") {
     const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
@@ -757,9 +760,18 @@ Jika ada resep obat, ekstrak juga nama obat, dosis, dan kategorinya, serta perin
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`MedAI server running on http://localhost:${PORT}`);
-  });
+  return app;
 }
 
-startServer();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  void createApp()
+    .then((app) => {
+      app.listen(PORT, "0.0.0.0", () => {
+        console.log(`MedAI server running on http://localhost:${PORT}`);
+      });
+    })
+    .catch((error: unknown) => {
+      console.error("Failed to start MedAI server.", error);
+      process.exitCode = 1;
+    });
+}

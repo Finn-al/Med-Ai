@@ -27,3 +27,15 @@ yang terdapat di kode tetap digunakan hanya sebagai fallback pembacaan berkas de
 4. **Cek TypeScript & Build Produksi**:
    - Typecheck: `npm.cmd run lint` (atau `npm run lint`)
    - Build: `npm.cmd run build` (atau `npm run build`)
+
+## Deploy ke Vercel
+
+Vercel menjalankan UI Vite sebagai halaman statis dan endpoint Express melalui
+Vercel Function di `api/[...route].ts`. Tambahkan `GEMINI_API_KEY` pada
+**Project Settings → Environment Variables** di Vercel, lalu redeploy. Jangan
+menaruh API key di source code atau variabel `VITE_*`.
+
+Penyimpanan SQLite di Vercel berada di direktori sementara function dan tidak
+permanen. Login serta rekam kesehatan yang disimpan di server tidak dijamin
+bertahan setelah function dimulai ulang; gunakan database dengan penyimpanan
+permanen sebelum mengandalkan fitur tersebut atau menyimpan data kesehatan nyata.
