@@ -51,9 +51,7 @@ export const ConsultationView: React.FC<ConsultationViewProps> = ({
   const [isRecording, setIsRecording] = useState(false);
   const [showLabDrawer, setShowLabDrawer] = useState(false);
   const [showExportModal, setShowExportModal] = useState(false);
-  const [checkedSymptoms, setCheckedSymptoms] = useState<string[]>([
-    "Nyeri tenggorokan / Batuk / Pilek",
-  ]);
+  const [checkedSymptoms, setCheckedSymptoms] = useState<string[]>([]);
   const [dynamicFollowUps, setDynamicFollowUps] = useState<string[]>([]);
   const [savedEhr, setSavedEhr] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
